@@ -28,15 +28,22 @@ Handling millions of rows required efficient filtering to ensure only valid and 
 
 Using DuckDB inside Jupyter Notebook, I applied the following query:
 
-SQL Filtering Logic:
+**SQL Filtering Logic:**
    
 - WHERE
+
     tpep_pickup_datetime < tpep_dropoff_datetime
+
     AND datediff('minute', tpep_pickup_datetime, tpep_dropoff_datetime) BETWEEN 1 AND 180
+
     AND passenger_count > 0 AND passenger_count < 6
+
     AND trip_distance > 0 AND trip_distance < 100
+
     AND fare_amount >= 2.5
+
     AND total_amount > 0
+
     AND fare_amount <= total_amount
 
 After cleaning, I joined with taxi zone lookup data and used GeoPandas to retrieve latitude/longitude coordinates for visualization.
@@ -54,6 +61,7 @@ After cleaning, I joined with taxi zone lookup data and used GeoPandas to retrie
 This process ensured high-quality, reliable data for meaningful insights
 
 ## EXPLORATORY DATA ANALYSIS & VISUALIZATION
+
 Below are the key visualizations created using Matplotlib, Seaborn, and Folium.
 
 ### MONTHLY REVENUE TRENDS
@@ -87,6 +95,7 @@ Which borough is the main place of operation?
 - Queens and Brooklyn have fewer rides than Manhattan but deliver strong revenue contributions.
 
 **Sevives Zone**
+
 Which service zone is the main place of operation?
 
 - Yellow zone dominates NYC Yellow Taxi activity, representing about 87.26% of total trip, followed by Airports and Boro Zone.
@@ -108,6 +117,7 @@ Analyzing where passengers start and end their rides provides insights into urba
 **Time Activity**
 
 Which day has the most trips?
+
 Taxi activity varies by day of the week and time of day, reflecting commuting and lifestyle patterns.
 Understanding these patterns is critical for drivers and fleet management.
 
@@ -116,6 +126,7 @@ Understanding these patterns is critical for drivers and fleet management.
 - Trips remain stable midweek but decline on weekends and Mondays, reflecting lower travel demand.
 
 **Heatmap**
+
 Understanding hour-of-day patterns helps in scheduling and forecasting
 Rush hours, nightlife, and weekend behavior influence taxi demand.
 
@@ -128,7 +139,7 @@ Rush hours, nightlife, and weekend behavior influence taxi demand.
 - Late night surge: Strong pickups 21:00–23:00, particularly Fri & Sat.
 - Lowest activity: Early mornings 01:00–05:00 daily, lightest yellow (<50K).
 
-** Fare Analysis by Rate Code**
+**Fare Analysis by Rate Code**
 
 ![NYC Yellow Taxi Fare Amount by Ratecode](Visualization/06_Fare_Amount_by_Ratecode.png)
 
@@ -140,6 +151,7 @@ Rush hours, nightlife, and weekend behavior influence taxi demand.
 Mapping pickups and dropoffs provides visual insight into urban movement.
 
 [NYC Yellow Taxi Pickup Maps](Visualization/07_folium_pickup_maps.html)
+
 [NYC Yellow Taxi Dropoff Maps](Visualization/08_folium_dropoff_maps.html)
 
 - Midtown Manhattan and airports are pickup hotspots
@@ -147,6 +159,7 @@ Mapping pickups and dropoffs provides visual insight into urban movement.
 - Geospatial mapping can inform dynamic dispatch and urban planning decisions
 
 ## KEY INSIGHTS
+
 - Revenue peaks in summer and holiday months
 - Card payments dominate, with cash relevant for specific demographics
 - Manhattan and airports are the busiest zones
